@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SparkleClean Kenya | Professional Cleaning Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2a9d8f;
+            --primary-dark: #1d7870;
+            --secondary: #e9c46a;
+            --accent: #e76f51;
+            --accent-light: #f4a261;
+            --purple: #9d4edd;
+            --teal: #48cae4;
+            --green: #43aa8b;
+            --light: #f8f9fa;
+            --dark: #264653;
+            --gray: #6c757d;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --gradient: linear-gradient(135deg, var(--primary), var(--teal));
+            --gradient-secondary: linear-gradient(135deg, var(--secondary), var(--accent-light));
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        h1, h2, h3, h4 {
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: 3rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            box-shadow: var(--shadow);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-secondary {
+            background: var(--gradient-secondary);
+            color: var(--dark);
+        }
+
+        .btn-accent {
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+        }
+
+        .btn-purple {
+            background: linear-gradient(135deg, var(--purple), #c77dff);
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 2rem;
+            color: var(--teal);
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        /* Search Panel */
+        .search-container {
+            margin: 20px 0 40px;
+            position: relative;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 50px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(42, 157, 143, 0.2);
+        }
+
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            z-index: 100;
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+        }
+
+        .search-result-item {
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .search-result-item:hover {
+            background: #f5f5f5;
+        }
+
+        .search-result-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Categories */
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+            justify-content: center;
+        }
+
+        .category-btn {
+            padding: 10px 20px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 30px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .category-btn.active, .category-btn:hover {
+            background: var(--gradient);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 150px 0;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Services Section */
+        .services-grid, .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card, .product-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .service-card:hover, .product-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-img, .product-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .service-content, .product-content {
+            padding: 25px;
+        }
+
+        .service-content h3, .product-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .service-price, .product-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .card-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .card-buttons .btn {
+            flex: 1;
+            text-align: center;
+            padding: 10px 15px;
+            font-size: 0.9rem;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 30px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+            transition: color 0.3s ease;
+        }
+
+        .close-modal:hover {
+            color: var(--accent);
+        }
+
+        .modal-img {
+            width: 100%;
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        /* Request Form */
+        .request-form {
+            background-color: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* Cart Section */
+        .cart-section {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        }
+
+        .cart-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            padding: 30px;
+        }
+
+        .cart-items {
+            margin-bottom: 30px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item-info h4 {
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .cart-total {
+            text-align: right;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        /* About Section */
+        .about {
+            background-color: white;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-img {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: """;
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            font-size: 4rem;
+            color: rgba(42, 157, 143, 0.1);
+            font-family: Georgia, serif;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .author-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+        }
+
+        .author-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .author-info h4 {
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            color: var(--gray);
+            margin-bottom: 0;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--dark), #1a3c4d);
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--gradient);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--gradient);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* WhatsApp Floating Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 15px rgba(37, 211, 102, 0.4);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav ul {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background-color: white;
+                flex-direction: column;
+                align-items: center;
+                padding-top: 50px;
+                transition: left 0.3s ease;
+                z-index: 999;
+            }
+            
+            nav ul.active {
+                left: 0;
+            }
+            
+            nav ul li {
+                margin: 15px 0;
+            }
+            
+            .hero {
+                padding: 100px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .card-buttons {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+
+            .service-card, .product-card {
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo"><i class="fas fa-spa"></i>Sparkle<span>Clean</span></a>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Professional Cleaning Services in Kenya</h1>
+            <p>We provide top-quality cleaning, fumigation, pest control, and garden maintenance services. Book now and get a spotless environment!</p>
+            <a href="#services" class="btn">Our Services</a>
+            <a href="#products" class="btn btn-secondary">Our Products</a>
+        </div>
+    </section>
+
+    <!-- Search Panel -->
+    <section>
+        <div class="container">
+            <div class="search-container">
+                <input type="text" class="search-box" placeholder="Search for services or products...">
+                <div class="search-results" id="search-results">
+                    <!-- Search results will appear here -->
+                </div>
+            </div>
+
+            <!-- Categories -->
+            <div class="categories">
+                <button class="category-btn active" data-category="all">All</button>
+                <button class="category-btn" data-category="cleaning">Cleaning</button>
+                <button class="category-btn" data-category="fumigation">Fumigation</button>
+                <button class="category-btn" data-category="pest-control">Pest Control</button>
+                <button class="category-btn" data-category="garden">Garden Maintenance</button>
+                <button class="category-btn" data-category="products">Products</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <h2>Our Services</h2>
+            <div class="services-grid">
+                <!-- Service 1 -->
+                <div class="service-card" data-category="cleaning">
+                    <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="service-content">
+                        <h3>Home Cleaning</h3>
+                        <p>Thorough cleaning of your entire home including living room, bedrooms, kitchen, and bathrooms.</p>
+                        <div class="service-price">KSh 3,500</div>
+                        <div class="card-buttons">
+                            <button class="btn request-service" data-name="Home Cleaning" data-price="3500">Request Service</button>
+                            <button class="btn btn-secondary view-details" data-target="home-cleaning">Details</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="service-card" data-category="cleaning">
+                    <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="service-content">
+                        <h3>Office Cleaning</h3>
+                        <p>Professional cleaning for your office space to maintain a productive and healthy environment.</p>
+                        <div class="service-price">KSh 6,000</div>
+                        <div class="card-buttons">
+                            <button class="btn request-service" data-name="Office Cleaning" data-price="6000">Request Service</button>
+                            <button class="btn btn-secondary view-details" data-target="office-cleaning">Details</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="service-card" data-category="cleaning">
+                    <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1563453392212-326f5e854473?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="service-content">
+                        <h3>Deep Cleaning</h3>
+                        <p>Intensive cleaning service for a thorough refresh of your space, including hard-to-reach areas.</p>
+                        <div class="service-price">KSh 8,500</div>
+                        <div class="card-buttons">
+                            <button class="btn request-service" data-name="Deep Cleaning" data-price="8500">Request Service</button>
+                            <button class="btn btn-secondary view-details" data-target="deep-cleaning">Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 4 - Fumigation -->
+                <div class="service-card" data-category="fumigation">
+                    <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1597076545399-91abd458c1c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="service-content">
+                        <h3>Fumigation Services</h3>
+                        <p>Complete fumigation to eliminate pests, insects, and microorganisms from your property.</p>
+                        <div class="service-price">KSh 12,000</div>
+                        <div class="card-buttons">
+                            <button class="btn btn-purple request-service" data-name="Fumigation Services" data-price="12000">Request Service</button>
+                            <button class="btn btn-secondary view-details" data-target="fumigation">Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 5 - Pest Control -->
+                <div class="service-card" data-category="pest-control">
+                    <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1560343090-f0409e92791a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="service-content">
+                        <h3>Pest Control</h3>
+                        <p>Effective pest control solutions for rodents, insects, and other common household pests.</p>
+                        <div class="service-price">KSh 7,500</div>
+                        <div class="card-buttons">
+                            <button class="btn btn-accent request-service" data-name="Pest Control" data-price="7500">Request Service</button>
+                            <button class="btn btn-secondary view-details" data-target="pest-control">Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 6 - Garden Maintenance -->
+                <div class="service-card" data-category="garden">
+                    <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="service-content">
+                        <h3>Lawn & Garden Maintenance</h3>
+                        <p>Complete garden care including mowing, pruning, weeding, and landscape design.</p>
+                        <div class="service-price">KSh 5,000</div>
+                        <div class="card-buttons">
+                            <button class="btn request-service" data-name="Lawn & Garden Maintenance" data-price="5000">Request Service</button>
+                            <button class="btn btn-secondary view-details" data-target="garden-maintenance">Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products">
+        <div class="container">
+            <h2>Cleaning Products</h2>
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card" data-category="products">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1583947215259-38e31be8751f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="product-content">
+                        <h3>All-Purpose Cleaner</h3>
+                        <p>Effective cleaner for all surfaces. Safe for kitchens, bathrooms, and more.</p>
+                        <div class="product-price">KSh 450</div>
+                        <div class="card-buttons">
+                            <button class="btn add-to-cart" data-name="All-Purpose Cleaner" data-price="450" data-type="product">Add to Cart</button>
+                            <button class="btn btn-secondary view-details" data-target="all-purpose-cleaner">Details</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card" data-category="products">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="product-content">
+                        <h3>Glass Cleaner</h3>
+                        <p>Streak-free formula for sparkling clean windows and glass surfaces.</p>
+                        <div class="product-price">KSh 380</div>
+                        <div class="card-buttons">
+                            <button class="btn add-to-cart" data-name="Glass Cleaner" data-price="380" data-type="product">Add to Cart</button>
+                            <button class="btn btn-secondary view-details" data-target="glass-cleaner">Details</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="product-card" data-category="products">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="product-content">
+                        <h3>Floor Cleaner</h3>
+                        <p>Specialized formula for all types of flooring. Leaves no residue.</p>
+                        <div class="product-price">KSh 520</div>
+                        <div class="card-buttons">
+                            <button class="btn add-to-cart" data-name="Floor Cleaner" data-price="520" data-type="product">Add to Cart</button>
+                            <button class="btn btn-secondary view-details" data-target="floor-cleaner">Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card" data-category="products">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1591453089806-2b7f8d5efbcf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="product-content">
+                        <h3>Disinfectant Spray</h3>
+                        <p>Powerful disinfectant that kills 99.9% of germs and bacteria.</p>
+                        <div class="product-price">KSh 620</div>
+                        <div class="card-buttons">
+                            <button class="btn add-to-cart" data-name="Disinfectant Spray" data-price="620" data-type="product">Add to Cart</button>
+                            <button class="btn btn-secondary view-details" data-target="disinfectant">Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Section -->
+    <section class="cart-section" id="cart">
+        <div class="container">
+            <h2>Your Order</h2>
+            <div class="cart-container">
+                <div class="cart-items" id="cart-items">
+                    <!-- Cart items will be dynamically added here -->
+                    <p class="empty-cart-message">Your cart is empty</p>
+                </div>
+                <div class="cart-total" id="cart-total">
+                    Total: KSh 0.00
+                </div>
+                <button class="btn btn-whatsapp" id="checkout-btn" style="width: 100%;">
+                    <i class="fab fa-whatsapp"></i> Checkout via WhatsApp
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2>About Us</h2>
+            <div class="about-content">
+                <div class="about-img">
+                    <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="Our cleaning team">
+                </div>
+                <div class="about-text">
+                    <h3>Professional Cleaning Since 2010</h3>
+                    <p>SparkleClean has been providing top-quality cleaning services to residential and commercial clients in Kenya for over a decade. Our team of trained professionals uses eco-friendly products and the latest cleaning techniques to ensure your space is spotless.</p>
+                    <p>We're committed to customer satisfaction and take pride in our attention to detail. Whether you need a one-time deep clean or regular maintenance, we've got you covered.</p>
+                    <a href="#contact" class="btn">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <h2>What Our Clients Say</h2>
+            <div class="testimonials-grid">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "SparkleClean transformed my home! The team was professional, thorough, and left everything sparkling. Highly recommend their services!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Sarah Johnson">
+                        </div>
+                        <div class="author-info">
+                            <h4>Sarah Johnson</h4>
+                            <p>Nairobi</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "We've been using SparkleClean for our office for over a year now. The place always looks impeccable, and their team is reliable and efficient."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael Brown">
+                        </div>
+                        <div class="author-info">
+                            <h4>Michael Brown</h4>
+                            <p>Mombasa</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "The fumigation service was excellent! They eliminated a persistent pest problem we had for months. Will definitely book again."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Emily Davis">
+                        </div>
+                        <div class="author-info">
+                            <h4>Grace Wanjiku</h4>
+                            <p>Kisumu</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2>Contact Us</h2>
+            <div class="contact-content" style="display: grid; grid-template-columns: 1fr 1fr; gap: 50px;">
+                <div class="contact-info">
+                    <h3>Get in Touch</h3>
+                    <p>Have questions or ready to book our services? Reach out to us!</p>
+                    <div class="contact-details" style="margin-top: 30px;">
+                        <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                            <i class="fas fa-map-marker-alt" style="margin-right: 15px; color: var(--primary);"></i>
+                            <p>123 Clean Street, Nairobi, Kenya</p>
+                        </div>
+                        <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                            <i class="fas fa-phone" style="margin-right: 15px; color: var(--primary);"></i>
+                            <p>+254 700 123 456</p>
+                        </div>
+                        <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                            <i class="fas fa-envelope" style="margin-right: 15px; color: var(--primary);"></i>
+                            <p>info@sparkleclean.co.ke</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contact-form">
+                        <div style="margin-bottom: 20px;">
+                            <input type="text" placeholder="Your Name" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+                        </div>
+                        <div style="margin-bottom: 20px;">
+                            <input type="email" placeholder="Your Email" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+                        </div>
+                        <div style="margin-bottom: 20px;">
+                            <textarea placeholder="Your Message" rows="5" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px;"></textarea>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>SparkleClean</h3>
+                    <p>Professional cleaning services for homes and offices in Kenya. We make your space sparkle!</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#">Home Cleaning</a></li>
+                        <li><a href="#">Office Cleaning</a></li>
+                        <li><a href="#">Fumigation</a></li>
+                        <li><a href="#">Pest Control</a></li>
+                        <li><a href="#">Garden Maintenance</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><a href="tel:+254700123456">+254 700 123 456</a></li>
+                        <li><a href="mailto:info@sparkleclean.co.ke">info@sparkleclean.co.ke</a></li>
+                        <li>123 Clean Street</li>
+                        <li>Nairobi, Kenya</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 SparkleClean Kenya. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/254700123456?text=Hi%20SparkleClean%2C%20I%20would%20like%20to%20inquire%20about%20your%20services" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Service Details Modals -->
+    <div class="modal" id="service-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-img" id="modal-img"></div>
+            <h2 id="modal-title">Service Title</h2>
+            <div id="modal-description"></div>
+            <div class="service-price" id="modal-price"></div>
+            
+            <div class="request-form">
+                <h3>Request This Service</h3>
+                <form id="service-request-form">
+                    <div class="form-group">
+                        <label for="customer-name">Your Name</label>
+                        <input type="text" id="customer-name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customer-phone">Phone Number</label>
+                        <input type="tel" id="customer-phone" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customer-address">Address</label>
+                        <input type="text" id="customer-address" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="service-date">Preferred Date</label>
+                        <input type="date" id="service-date" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="special-requests">Special Requests (Optional)</label>
+                        <textarea id="special-requests" class="form-control" rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Submit Request</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Details Modal -->
+    <div class="modal" id="product-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-img" id="product-modal-img"></div>
+            <h2 id="product-modal-title">Product Title</h2>
+            <div id="product-modal-description"></div>
+            <div class="product-price" id="product-modal-price"></div>
+            <div class="card-buttons">
+                <button class="btn add-to-cart-from-modal">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navMenu = document.querySelector('nav ul');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Search Functionality
+        const searchBox = document.querySelector('.search-box');
+        const searchResults = document.getElementById('search-results');
+        
+        // Sample data for search
+        const searchData = [
+            { name: 'Home Cleaning', category: 'cleaning', type: 'service', price: 'KSh 3,500' },
+            { name: 'Office Cleaning', category: 'cleaning', type: 'service', price: 'KSh 6,000' },
+            { name: 'Deep Cleaning', category: 'cleaning', type: 'service', price: 'KSh 8,500' },
+            { name: 'Fumigation Services', category: 'fumigation', type: 'service', price: 'KSh 12,000' },
+            { name: 'Pest Control', category: 'pest-control', type: 'service', price: 'KSh 7,500' },
+            { name: 'Lawn & Garden Maintenance', category: 'garden', type: 'service', price: 'KSh 5,000' },
+            { name: 'All-Purpose Cleaner', category: 'products', type: 'product', price: 'KSh 450' },
+            { name: 'Glass Cleaner', category: 'products', type: 'product', price: 'KSh 380' },
+            { name: 'Floor Cleaner', category: 'products', type: 'product', price: 'KSh 520' },
+            { name: 'Disinfectant Spray', category: 'products', type: 'product', price: 'KSh 620' }
+        ];
+
+        searchBox.addEventListener('input', function() {
+            const query = this.value.toLowerCase();
+            searchResults.innerHTML = '';
+            
+            if (query.length < 2) {
+                searchResults.style.display = 'none';
+                return;
+            }
+            
+            const results = searchData.filter(item => 
+                item.name.toLowerCase().includes(query)
+            );
+            
+            if (results.length > 0) {
+                results.forEach(item => {
+                    const resultItem = document.createElement('div');
+                    resultItem.className = 'search-result-item';
+                    resultItem.innerHTML = `
+                        <h4>${item.name}</h4>
+                        <p>${item.type === 'service' ? 'Service' : 'Product'} - ${item.price}</p>
+                    `;
+                    resultItem.addEventListener('click', function() {
+                        // Navigate to the appropriate section
+                        if (item.type === 'service') {
+                            window.location.href = '#services';
+                        } else {
+                            window.location.href = '#products';
+                        }
+                        // Highlight the item (implementation would require additional code)
+                        searchBox.value = '';
+                        searchResults.style.display = 'none';
+                    });
+                    searchResults.appendChild(resultItem);
+                });
+                searchResults.style.display = 'block';
+            } else {
+                searchResults.innerHTML = '<div class="search-result-item">No results found</div>';
+                searchResults.style.display = 'block';
+            }
+        });
+
+        // Close search results when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!searchBox.contains(e.target) && !searchResults.contains(e.target)) {
+                searchResults.style.display = 'none';
+            }
+        });
+
+        // Category Filtering
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const serviceCards = document.querySelectorAll('.service-card, .product-card');
+        
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Update active button
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const category = this.getAttribute('data-category');
+                
+                // Filter cards
+                serviceCards.forEach(card => {
+                    if (category === 'all' || card.getAttribute('data-category') === category) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Cart Functionality
+        let cart = [];
+        const cartItemsContainer = document.getElementById('cart-items');
+        const cartTotalElement = document.getElementById('cart-total');
+        const checkoutBtn = document.getElementById('checkout-btn');
+
+        // Add to Cart Functionality
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', () => {
+                const name = button.getAttribute('data-name');
+                const price = parseFloat(button.getAttribute('data-price'));
+                const type = button.getAttribute('data-type');
+                
+                addToCart(name, price, type);
+                updateCartDisplay();
+            });
+        });
+
+        // Add item to cart
+        function addToCart(name, price, type) {
+            // Check if item already exists in cart
+            const existingItemIndex = cart.findIndex(item => item.name === name);
+            
+            if (existingItemIndex !== -1) {
+                // Update quantity if it's a product
+                if (type === 'product') {
+                    cart[existingItemIndex].quantity += 1;
+                }
+            } else {
+                // Add new item to cart
+                cart.push({
+                    name: name,
+                    price: price,
+                    type: type,
+                    quantity: 1
+                });
+            }
+            
+            // Show confirmation
+            alert(`${name} added to cart!`);
+        }
+
+        // Update cart display
+        function updateCartDisplay() {
+            // Clear current display
+            cartItemsContainer.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p class="empty-cart-message">Your cart is empty</p>';
+                cartTotalElement.textContent = 'Total: KSh 0.00';
+                checkoutBtn.disabled = true;
+                return;
+            }
+            
+            // Calculate total and display items
+            let total = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                const cartItemElement = document.createElement('div');
+                cartItemElement.className = 'cart-item';
+                cartItemElement.innerHTML = `
+                    <div class="cart-item-info">
+                        <h4>${item.name}</h4>
+                        <p>${item.type === 'service' ? 'Service' : 'Product'}</p>
+                    </div>
+                    <div class="cart-item-details">
+                        <div class="cart-item-price">KSh ${itemTotal.toLocaleString()}</div>
+                        ${item.type === 'product' ? `<div>Qty: ${item.quantity}</div>` : ''}
+                    </div>
+                `;
+                
+                cartItemsContainer.appendChild(cartItemElement);
+            });
+            
+            cartTotalElement.textContent = `Total: KSh ${total.toLocaleString()}`;
+            checkoutBtn.disabled = false;
+        }
+
+        // WhatsApp Checkout
+        checkoutBtn.addEventListener('click', () => {
+            if (cart.length === 0) return;
+            
+            let message = "Hello SparkleClean! I would like to place an order:\n\n";
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                message += `- ${item.name} (${item.type})`;
+                if (item.type === 'product') {
+                    message += ` x${item.quantity}`;
+                }
+                message += ` - KSh ${itemTotal.toLocaleString()}\n`;
+            });
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            message += `\nTotal: KSh ${total.toLocaleString()}\n\nPlease contact me to confirm my order.`;
+            
+            // Encode the message for URL
+            const encodedMessage = encodeURIComponent(message);
+            
+            // Open WhatsApp with the message
+            window.open(`https://wa.me/254700123456?text=${encodedMessage}`, '_blank');
+        });
+
+        // Service Request Modal
+        const serviceModal = document.getElementById('service-modal');
+        const serviceDetailsButtons = document.querySelectorAll('.view-details');
+        const closeModalButtons = document.querySelectorAll('.close-modal');
+        
+        // Service details data
+        const serviceDetails = {
+            'home-cleaning': {
+                title: 'Home Cleaning',
+                description: '<p>Our comprehensive home cleaning service includes:</p><ul><li>Dusting and wiping all surfaces</li><li>Vacuuming and mopping floors</li><li>Cleaning kitchens and bathrooms</li><li>Making beds (if linens provided)</li><li>Taking out trash</li></ul><p>Perfect for regular maintenance or before special occasions.</p>',
+                price: 'KSh 3,500',
+                image: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80'
+            },
+            'office-cleaning': {
+                title: 'Office Cleaning',
+                description: '<p>Keep your workspace pristine with our office cleaning service:</p><ul><li>Desk and surface sanitization</li><li>Vacuuming carpets and mopping floors</li><li>Cleaning restrooms and break areas</li><li>Emptying trash and recycling</li><li>Window and glass cleaning</li></ul><p>Available during or after business hours.</p>',
+                price: 'KSh 6,000',
+                image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80'
+            },
+            'deep-cleaning': {
+                title: 'Deep Cleaning',
+                description: '<p>Our intensive deep cleaning service targets often overlooked areas:</p><ul><li>Behind and under furniture</li><li>Inside cabinets and drawers</li><li>Baseboards and moldings</li><li>Light fixtures and ceiling fans</li><li>Window tracks and sills</li></ul><p>Recommended every 3-6 months for a thoroughly clean home.</p>',
+                price: 'KSh 8,500',
+                image: 'https://images.unsplash.com/photo-1563453392212-326f5e854473?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80'
+            },
+            'fumigation': {
+                title: 'Fumigation Services',
+                description: '<p>Our professional fumigation service eliminates pests and microorganisms:</p><ul><li>Complete property fumigation</li><li>Elimination of insects, rodents, and pests</li><li>Use of safe, approved chemicals</li><li>Post-treatment inspection</li><li>Preventive recommendations</li></ul><p>Safe for homes and businesses when following our guidelines.</p>',
+                price: 'KSh 12,000',
+                image: 'https://images.unsplash.com/photo-1597076545399-91abd458c1c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80'
+            },
+            'pest-control': {
+                title: 'Pest Control',
+                description: '<p>Effective pest control solutions for common household pests:</p><ul><li>Identification and treatment of pest issues</li><li>Rodent control and prevention</li><li>Insect elimination (cockroaches, ants, etc.)</li><li>Safe treatment methods</li><li>Follow-up inspections</li></ul><p>We use environmentally friendly products whenever possible.</p>',
+                price: 'KSh 7,500',
+                image: 'https://images.unsplash.com/photo-1560343090-f0409e92791a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80'
+            },
+            'garden-maintenance': {
+                title: 'Lawn & Garden Maintenance',
+                description: '<p>Complete garden care to keep your outdoor spaces beautiful:</p><ul><li>Lawn mowing and edging</li><li>Pruning and trimming plants</li><li>Weeding and garden bed maintenance</li><li>Fertilization and pest control</li><li>Seasonal planting and cleanup</li></ul><p>Regular maintenance plans available.</p>',
+                price: 'KSh 5,000',
+                image: 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80'
+            }
+        };
+
+        // Product details data
+        const productDetails = {
+            'all-purpose-cleaner': {
+                title: 'All-Purpose Cleaner',
+                description: '<p>Our versatile all-purpose cleaner is perfect for multiple surfaces:</p><ul><li>Effective on countertops, appliances, and fixtures</li><li>Safe for most surfaces including sealed wood</li><li>Pleasant, fresh scent</li><li>Biodegradable formula</li><li>1-liter bottle</li></ul><p>Dilute as needed for different cleaning tasks.</p>',
+                price: 'KSh 450',
+                image: 'https://images.unsplash.com/photo-1583947215259-38e31be8751f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80'
+            },
+            'glass-cleaner': {
+                title: 'Glass Cleaner',
+                description: '<p>Achieve streak-free shine on all glass surfaces:</p><ul><li>Specially formulated for windows and mirrors</li><li>No ammonia formula</li><li>Quick-drying and residue-free</li><li>Safe for tinted windows</li><li>750ml spray bottle</li></ul><p>Perfect for windows, mirrors, glass tables, and more.</p>',
+                price: 'KSh 380',
+                image: 'https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80'
+            },
+            'floor-cleaner': {
+                title: 'Floor Cleaner',
+                description: '<p>Specialized cleaner for all types of flooring:</p><ul><li>Works on tile, wood, laminate, and vinyl</li><li>Leaves no sticky residue</li><li>Enhances natural shine</li><li>Fast-drying formula</li><li>1-liter concentrated bottle</li></ul><p>Dilute with water according to instructions.</p>',
+                price: 'KSh 520',
+                image: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80'
+            },
+            'disinfectant': {
+                title: 'Disinfectant Spray',
+                description: '<p>Powerful disinfectant that kills germs and bacteria:</p><ul><li>Eliminates 99.9% of germs and bacteria</li><li>Effective against viruses including influenza and coronavirus</li><li>Safe for most hard surfaces</li><li>Fresh, clean scent</li><li>750ml spray bottle</li></ul><p>Ideal for high-touch surfaces in homes and offices.</p>',
+                price: 'KSh 620',
+                image: 'https://images.unsplash.com/photo-1591453089806-2b7f8d5efbcf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80'
+            }
+        };
+
+        // Open service details modal
+        serviceDetailsButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const target = this.getAttribute('data-target');
+                
+                if (serviceDetails[target]) {
+                    // It's a service
+                    document.getElementById('modal-title').textContent = serviceDetails[target].title;
+                    document.getElementById('modal-description').innerHTML = serviceDetails[target].description;
+                    document.getElementById('modal-price').textContent = serviceDetails[target].price;
+                    document.getElementById('modal-img').style.backgroundImage = `url('${serviceDetails[target].image}')`;
+                    
+                    // Set up the request form
+                    const requestForm = document.getElementById('service-request-form');
+                    requestForm.onsubmit = function(e) {
+                        e.preventDefault();
+                        const serviceName = serviceDetails[target].title;
+                        const customerName = document.getElementById('customer-name').value;
+                        const customerPhone = document.getElementById('customer-phone').value;
+                        const serviceDate = document.getElementById('service-date').value;
+                        
+                        const message = `Hello SparkleClean! I would like to request the ${serviceName} service.\n\nName: ${customerName}\nPhone: ${customerPhone}\nPreferred Date: ${serviceDate}\n\nPlease contact me to confirm the booking.`;
+                        const encodedMessage = encodeURIComponent(message);
+                        window.open(`https://wa.me/254700123456?text=${encodedMessage}`, '_blank');
+                        
+                        serviceModal.style.display = 'none';
+                        requestForm.reset();
+                    };
+                    
+                    serviceModal.style.display = 'flex';
+                } else if (productDetails[target]) {
+                    // It's a product
+                    const productModal = document.getElementById('product-modal');
+                    document.getElementById('product-modal-title').textContent = productDetails[target].title;
+                    document.getElementById('product-modal-description').innerHTML = productDetails[target].description;
+                    document.getElementById('product-modal-price').textContent = productDetails[target].price;
+                    document.getElementById('product-modal-img').style.backgroundImage = `url('${productDetails[target].image}')`;
+                    
+                    // Set up add to cart button in modal
+                    const addToCartButton = document.querySelector('.add-to-cart-from-modal');
+                    addToCartButton.onclick = function() {
+                        addToCart(productDetails[target].title, 
+                                 parseFloat(productDetails[target].price.replace('KSh ', '').replace(',', '')), 
+                                 'product');
+                        updateCartDisplay();
+                        productModal.style.display = 'none';
+                    };
+                    
+                    productModal.style.display = 'flex';
+                }
+            });
+        });
+
+        // Close modals
+        closeModalButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                serviceModal.style.display = 'none';
+                document.getElementById('product-modal').style.display = 'none';
+            });
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(e) {
+            if (e.target === serviceModal) {
+                serviceModal.style.display = 'none';
+            }
+            if (e.target === document.getElementById('product-modal')) {
+                document.getElementById('product-modal').style.display = 'none';
+            }
+        });
+
+        // Service request buttons (without modal)
+        document.querySelectorAll('.request-service').forEach(button => {
+            button.addEventListener('click', function() {
+                const serviceName = this.getAttribute('data-name');
+                const servicePrice = this.getAttribute('data-price');
+                
+                const message = `Hello SparkleClean! I would like to request the ${serviceName} service (KSh ${servicePrice}). Please contact me to schedule an appointment.`;
+                const encodedMessage = encodeURIComponent(message);
+                window.open(`https://wa.me/254700123456?text=${encodedMessage}`, '_blank');
+            });
+        });
+
+        // Initialize cart display
+        updateCartDisplay();
+    </script>
+</body>
+</html>
